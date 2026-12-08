@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #030712;
+    color: #e6f9ff;
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle tactical radar coordinate grid */
+.hud-radar-grid {
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(0, 128, 255, 0.12) 0%, rgba(0, 240, 255, 0.04) 26%, transparent 60%),
+    linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Delicate CRT / optical visor scanlines */
+.hud-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.025) 0px,
+    rgba(0, 240, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Translucent HUD glass panel */
+.hud-panel {
+  background: linear-gradient(180deg, rgba(6, 15, 32, 0.78) 0%, rgba(3, 9, 20, 0.86) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(0, 240, 255, 0.12), 0 0 24px rgba(0, 128, 255, 0.06);
+  backdrop-filter: blur(10px);
+}
+
+.hud-panel-amber {
+  background: linear-gradient(180deg, rgba(24, 15, 6, 0.9) 0%, rgba(12, 8, 4, 0.94) 100%);
+  border: 1px solid rgba(255, 149, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 149, 0, 0.2), 0 0 32px rgba(255, 149, 0, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+/* Scanline sweep for active optical scanner */
+@keyframes opticalSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.hud-optical-sweep {
+  animation: opticalSweep 1.8s linear infinite;
+}
+
+/* Sleek cyan scrollbar */
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.5);
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.28);
+  border-radius: 2px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-optical-sweep {
+    animation: none;
+  }
+}

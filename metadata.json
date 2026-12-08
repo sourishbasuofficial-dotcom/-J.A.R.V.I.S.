@@ -1,0 +1,6 @@
+{
+  "name": "J.A.R.V.I.S. Desktop Assistant HUD",
+  "description": "Futuristic Iron Man J.A.R.V.I.S. Desktop Assistant HUD with animated Arc Reactor, local Windows PC bridge telemetry, voice commands, visual optical scanner, and Gemini 2.5 Flash intelligence.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
